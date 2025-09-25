@@ -1,0 +1,63 @@
+<div class="process-form">
+  <div class="form-header">
+    <h2>{{ vm.title }}</h2>
+    <button class="btn btn-secondary" ng-click="vm.cancel()">
+      ← Return
+    </button>
+  </div>
+
+  <div ng-if="vm.loading" class="loading">
+    <div class="spinner"></div>
+    <p>{{ vm.isEdit ? 'Loading Process...' : 'Saving Process...' }}</p>
+  </div>
+
+  <div ng-if="vm.error" class="error">
+    <p>⚠️ {{ vm.error }}</p>
+  </div>
+
+  <form ng-if="!vm.loading" ng-submit="vm.saveProcess()" class="form">
+    <div class="form-group">
+      <label for="processName">Process Name *</label>
+      <input 
+        type="text" 
+        id="processName" 
+        ng-model="vm.process.name" 
+        class="form-input"
+        placeholder="Ej: Proceso de Compra"
+        required
+        maxlength="255">
+    </div>
+
+    <div class="form-group">
+      <label for="processDescription">Description</label>
+      <textarea 
+        id="processDescription" 
+        ng-model="vm.process.description" 
+        class="form-textarea"
+        placeholder="Describe el propósito y alcance del proceso..."
+        rows="4">
+      </textarea>
+    </div>
+
+    <div class="form-group" ng-if="vm.isEdit">
+      <label for="processStatus">Status</label>
+      <select 
+        id="processStatus" 
+        ng-model="vm.process.status" 
+        class="form-select">
+        <option value="active">Active</option>
+        <option value="inactive">Inactive</option>
+        <option value="completed">Completed</option>
+      </select>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" ng-click="vm.cancel()">
+        Cancel
+      </button>
+      <button type="submit" class="btn btn-primary" ng-disabled="vm.loading">
+        {{ vm.isEdit ? '💾 Update' : '➕ Create' }} Process
+      </button>
+    </div>
+  </form>
+</div>

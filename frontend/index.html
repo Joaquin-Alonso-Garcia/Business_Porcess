@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es" ng-app="bpApp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Process Tracker</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular-route.min.js"></script>
+  <script src="src/app.js"></script>
+  <script src="src/services/apiService.js"></script>
+  <script src="src/components/processFormController.js"></script>
+  <script src="src/components/processListController.js"></script>
+  <script src="src/components/historyController.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Business Process Tracker</h1>
+      <nav>
+        <a href="#/">Process</a>
+        <a href="#/new">New Process</a>
+      </nav>
+    </header>
+
+    <main ng-view></main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<div class="process-detail">
+  <div class="detail-header">
+    <div class="header-info">
+      <h2>{{ vm.process.name }}</h2>
+      <span class="status-badge" ng-class="'status-' + vm.process.status">
+        {{ vm.process.status }}
+      </span>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-secondary" ng-click="vm.editProcess()">
+        ✏️ Edit
+      </button>
+      <button class="btn btn-outline" ng-click="vm.viewHistory()">
+        📊 History
+      </button>
+      <a href="#/" class="btn btn-secondary">
+        ← Return
+      </a>
+    </div>
+  </div>
+
+  <div ng-if="vm.loading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading Process...</p>
+  </div>
+
+  <div ng-if="vm.error" class="error">
+    <p>⚠️ {{ vm.error }}</p>
+  </div>
+
+  <div ng-if="!vm.loading && !vm.error && vm.process">
+    <div class="process-info">
+      <h3>Process Info</h3>
+      <div class="info-grid">
+        <div class="info-item">
+          <label>Description:</label>
+          <p>{{ vm.process.description || 'Sin descripción' }}</p>
+        </div>
+        <div class="info-item">
+          <label>Created:</label>
+          <p>{{ vm.process.created_at | date:'dd/MM/yyyy HH:mm' }}</p>
+        </div>
+        <div class="info-item">
+          <label>Last update:</label>
+          <p>{{ vm.process.updated_at | date:'dd/MM/yyyy HH:mm' }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="process-steps">
+      <h3>Pasos del Proceso</h3>
+      
+      <div ng-if="vm.process.steps.length === 0" class="empty-state">
+        <p>📋 There are no steps</p>
+      </div>
+
+      <div ng-if="vm.process.steps.length > 0" class="steps-list">
+        <div class="step-card" ng-repeat="step in vm.process.steps | orderBy:'step_number'">
+          <div class="step-header">
+            <div class="step-number">{{ step.step_number }}</div>
+            <div class="step-info">
+              <h4>{{ step.step_name }}</h4>
+              <p ng-if="step.description">{{ step.description }}</p>
+            </div>
+            <div class="step-status">
+              <select 
+                ng-model="step.status" 
+                ng-change="vm.updateStepStatus(step.id, step.status)"
+                class="status-select">
+                <option value="pending">Pending</option>
+                <option value="in_progress">In progress</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Canceled</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="step-details">
+            <small>
+              Creado: {{ step.created_at | date:'dd/MM/yyyy HH:mm' }}
+              <span ng-if="step.completed_at"> | Completed: {{ step.completed_at | date:'dd/MM/yyyy HH:mm' }}</span>
+            </small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="add-step">
+      <h3>Add New Step</h3>
+      <form ng-submit="vm.addStep()" class="step-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="stepNumber">Step Number</label>
+            <input 
+              type="number" 
+              id="stepNumber" 
+              ng-model="vm.newStep.step_number" 
+              class="form-input"
+              min="1"
+              required>
+          </div>
+          <div class="form-group">
+            <label for="stepName">Step Name *</label>
+            <input 
+              type="text" 
+              id="stepName" 
+              ng-model="vm.newStep.step_name" 
+              class="form-input"
+              placeholder="Ej: Solicitud de Cotización"
+              required
+              maxlength="255">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="stepDescription">Description</label>
+          <textarea 
+            id="stepDescription" 
+            ng-model="vm.newStep.description" 
+            class="form-textarea"
+            placeholder="Describe las actividades de este paso..."
+            rows="3">
+          </textarea>
+        </div>
+        
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            ➕ Add Step
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

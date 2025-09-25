@@ -1,0 +1,135 @@
+<div class="process-history">
+  <div class="history-header">
+    <h2>📊 Process History - Blockchain</h2>
+    <div class="header-actions">
+      <button class="btn btn-outline" ng-click="vm.validateBlockchain()">
+        🔍 Blockchain Validation
+      </button>
+      <button class="btn btn-secondary" ng-click="vm.goBack()">
+        ← Return
+      </button>
+    </div>
+  </div>
+
+  <!-- Blockchain Validation Status -->
+  <div ng-if="vm.blockchainValidation" class="validation-status">
+    <div ng-if="vm.blockchainValidation.valid" class="validation-success">
+      ✅ <strong>Valid Blockchain</strong>
+      <p>{{ vm.blockchainValidation.message }}</p>
+      <small ng-if="vm.blockchainValidation.totalBlocks">
+        Total blocks: {{ vm.blockchainValidation.totalBlocks }}
+      </small>
+    </div>
+    <div ng-if="!vm.blockchainValidation.valid" class="validation-error">
+      ❌ <strong>Invalid Blockchain</strong>
+      <p>{{ vm.blockchainValidation.message }}</p>
+    </div>
+  </div>
+
+  <div ng-if="vm.loading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading History...</p>
+  </div>
+
+  <div ng-if="vm.error" class="error">
+    <p>⚠️ {{ vm.error }}</p>
+    <button class="btn btn-secondary" ng-click="vm.loadHistory()">
+      🔄 Retry
+    </button>
+  </div>
+
+  <div ng-if="!vm.loading && !vm.error">
+    <div ng-if="vm.history.length === 0" class="empty-state">
+      <p>📋 There is no history for this process</p>
+    </div>
+
+    <div ng-if="vm.history.length > 0" class="history-timeline">
+      <div class="timeline-info">
+        <h3>Blockchain Trace</h3>
+        <p>Each of the changes generate a new blockchain</p>
+      </div>
+
+      <div class="timeline">
+        <div 
+          class="timeline-item" 
+          ng-repeat="block in vm.history"
+          ng-class="vm.getActionClass(block.action)">
+          
+          <div class="timeline-marker">
+            <span class="action-icon">{{ vm.getActionIcon(block.action) }}</span>
+            <div class="block-number">#{{ block.block_index }}</div>
+          </div>
+
+          <div class="timeline-content">
+            <div class="block-header">
+              <h4>{{ block.action.replace('_', ' ') }}</h4>
+              <span class="block-timestamp">
+                {{ vm.formatDate(block.timestamp) }}
+              </span>
+            </div>
+
+            <div class="block-details">
+              <div ng-if="block.step_name" class="detail-item">
+                <strong>Paso:</strong> {{ block.step_name }}
+              </div>
+              
+              <div class="detail-item">
+                <strong>Hash del Bloque:</strong>
+                <code class="hash">{{ block.hash }}</code>
+              </div>
+              
+              <div class="detail-item">
+                <strong>Hash Anterior:</strong>
+                <code class="hash">{{ block.previous_hash }}</code>
+              </div>
+
+              <div ng-if="block.previous_data || block.new_data" class="data-changes">
+                <details>
+                  <summary>See data changes</summary>
+                  
+                  <div ng-if="block.previous_data" class="data-section">
+                    <h5>Previous Data:</h5>
+                    <pre class="data-json">{{ block.previous_data | json }}</pre>
+                  </div>
+                  
+                  <div ng-if="block.new_data" class="data-section">
+                    <h5>New Data:</h5>
+                    <pre class="data-json">{{ block.new_data | json }}</pre>
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <div class="block-meta">
+              <small>
+                Process ID: {{ block.process_id }} 
+                <span ng-if="block.step_id">| Step ID: {{ block.step_id }}</span>
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="blockchain-info">
+        <h4>🔗 Blockchain Info</h4>
+        <div class="info-grid">
+          <div class="info-item">
+            <label>Total Blocks:</label>
+            <span>{{ vm.history.length }}</span>
+          </div>
+          <div class="info-item">
+            <label>Last Block:</label>
+            <span>{{ vm.formatDate(vm.history[vm.history.length-1].timestamp) }}</span>
+          </div>
+          <div class="info-item">
+            <label>Status:</label>
+            <span ng-if="vm.blockchainValidation" 
+                  ng-class="vm.blockchainValidation.valid ? 'status-valid' : 'status-invalid'">
+              {{ vm.blockchainValidation.valid ? '✅ Valid' : '❌ Invalid' }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

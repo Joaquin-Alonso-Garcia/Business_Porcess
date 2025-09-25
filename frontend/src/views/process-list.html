@@ -1,0 +1,71 @@
+<div class="process-list">
+  <div class="header-actions">
+    <h2>Business Process</h2>
+    <button class="btn btn-primary" ng-click="vm.newProcess()">
+      ➕ New Process
+    </button>
+  </div>
+
+  <div ng-if="vm.loading" class="loading">
+    <div class="spinner"></div>
+    <p>Loading Process...</p>
+  </div>
+
+  <div ng-if="vm.error" class="error">
+    <p>⚠️ {{ vm.error }}</p>
+    <button class="btn btn-secondary" ng-click="vm.loadProcesses()">
+      🔄 Retry
+    </button>
+  </div>
+
+  <div ng-if="!vm.loading && !vm.error">
+    <div ng-if="vm.processes.length === 0" class="empty-state">
+      <p>📋 There are no registered Process</p>
+      <button class="btn btn-primary" ng-click="vm.newProcess()">
+        Create Your First Process
+      </button>
+    </div>
+
+    <div ng-if="vm.processes.length > 0" class="process-grid">
+      <div class="process-card" ng-repeat="process in vm.processes">
+        <div class="process-header">
+          <h3>{{ process.name }}</h3>
+          <span class="status-badge" ng-class="'status-' + process.status">
+            {{ process.status }}
+          </span>
+        </div>
+        
+        <div class="process-description">
+          <p>{{ process.description || 'No description' }}</p>
+        </div>
+        
+        <div class="process-stats">
+          <div class="stat">
+            <span class="stat-value">{{ process.total_steps || 0 }}</span>
+            <span class="stat-label">Total Steps</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">{{ process.completed_steps || 0 }}</span>
+            <span class="stat-label">Completed</span>
+          </div>
+        </div>
+        
+        <div class="process-actions">
+          <button class="btn btn-outline" ng-click="vm.viewProcess(process.id)">
+            👁️ See
+          </button>
+          <button class="btn btn-outline" ng-click="vm.editProcess(process.id)">
+            ✏️ Edit
+          </button>
+          <button class="btn btn-danger" ng-click="vm.deleteProcess(process.id)">
+            🗑️ Delete
+          </button>
+        </div>
+        
+        <div class="process-dates">
+          <small>Created: {{ process.created_at | date:'dd/MM/yyyy HH:mm' }}</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
